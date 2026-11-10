@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "author": "Ángel de Jesús Alaniz Guerrero",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 313.8, "left": -35.6, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 67.2, "left": 4.84, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 179,
+      "left": -153.6,
+      "attrs": { "color": "red", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 246.2,
+      "left": -153.6,
+      "attrs": { "color": "blue", "xray": "1" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 199.6, "left": 240, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 6.4,
+      "left": 207.2,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": 326.4, "left": -202.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:SDA", "esp:21", "blue", [ "h-28.8", "v0.2" ] ],
+    [ "lcd1:SCL", "esp:22", "violet", [ "h-38.4", "v48.3" ] ],
+    [ "servo1:PWM", "esp:18", "orange", [ "h-57.6", "v0.2" ] ],
+    [ "esp:13", "btn1:1.r", "violet", [ "h-67.05", "v-48" ] ],
+    [ "esp:12", "btn2:1.r", "blue", [ "v0", "h-28.65", "v48" ] ],
+    [ "btn2:2.l", "gnd1:GND", "green", [ "h0" ] ],
+    [ "btn1:2.l", "gnd1:GND", "green", [ "h0" ] ],
+    [ "esp:5V", "bb1:tp.1", "red", [ "h0" ] ],
+    [ "esp:GND.1", "bb1:tn.1", "black", [ "h-19.05", "v115.2" ] ],
+    [ "servo1:V+", "bb1:tp.21", "red", [ "h0" ] ],
+    [ "servo1:GND", "bb1:tn.20", "black", [ "h0" ] ],
+    [ "lcd1:VCC", "bb1:tp.19", "red", [ "h-9.6", "v0.1" ] ],
+    [ "lcd1:GND", "bb1:tn.18", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
