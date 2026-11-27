@@ -14,11 +14,11 @@ LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 Servo miServo;
 
-// Variable para almacenar el ángulo actual (empezamos en 0 grados)
+// Variable para almacenar el ángulo actual 
 int anguloActual = 0;
 const int paso = 5; // Grados que se mueven por cada pulsación
 
-// Variables para control antirrebote (debounce) de los botones
+// Variables para control antirrebote 
 unsigned long ultimoTiempoSubir = 0;
 unsigned long ultimoTiempoBajar = 0;
 const unsigned long tiempoDebounce = 200; // milisegundos
@@ -26,7 +26,6 @@ const unsigned long tiempoDebounce = 200; // milisegundos
 void setup() {
   Serial.begin(115200);
 
-  // Configurar botones con resistencia Pull-Up interna (se presionan conectando a GND)
   pinMode(pinBotonSubir, INPUT_PULLUP);
   pinMode(pinBotonBajar, INPUT_PULLUP);
 
