@@ -1,4 +1,4 @@
-# ⚙️ Práctica: Control de posición angular de servomotor con pulsadores y LCD I2C en ESP32
+# ⚙️ Práctica: Control de intensidad de un foco incandescente con  ESP32
 
 ---
 
